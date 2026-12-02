@@ -164,7 +164,7 @@
           <li><a href="#faq">FAQ</a></li>
         </ul>
         <a
-          href="https://www.instamojo.com/@ProSync/le7be2aeb01034f25a040112269ba4710/"
+          href="https://rzp.io/rzp/NMUfS4Eg"
           class="nav-cta"
           target="_blank"
           rel="noopener"
@@ -194,7 +194,7 @@
               <div class="meta-pill">🎙️ &nbsp;Led by Amar Bedi</div>
             </div>
             <a
-              href="https://www.instamojo.com/@ProSync/le7be2aeb01034f25a040112269ba4710/"
+              href="https://rzp.io/rzp/NMUfS4Eg"
               class="hero-cta"
               target="_blank"
               rel="noopener"
@@ -212,7 +212,7 @@
               <small>/ per seat</small>
             </div>
             <a
-              href="https://www.instamojo.com/@ProSync/le7be2aeb01034f25a040112269ba4710/"
+              href="https://rzp.io/rzp/NMUfS4Eg"
               class="rc-btn"
               target="_blank"
               rel="noopener"
@@ -313,7 +313,7 @@
         </div>
         <div class="section-cta">
           <a
-            href="https://www.instamojo.com/@ProSync/le7be2aeb01034f25a040112269ba4710/"
+            href="https://rzp.io/rzp/NMUfS4Eg"
             class="hero-cta"
             data-cta="pain-points"
             target="_blank"
@@ -352,7 +352,7 @@
               <li>Presenter-led Q&amp;A</li>
             </ul>
             <a
-              href="https://www.instamojo.com/@ProSync/le7be2aeb01034f25a040112269ba4710/"
+              href="https://rzp.io/rzp/NMUfS4Eg"
               class="wk-cta"
               target="_blank"
               rel="noopener"
@@ -420,7 +420,7 @@
                 <div class="meta-pill">🎙️ &nbsp;Led by Amar Bedi</div>
               </div>
               <a
-                href="https://www.instamojo.com/@ProSync/le7be2aeb01034f25a040112269ba4710/"
+                href="https://rzp.io/rzp/NMUfS4Eg"
                 class="hero-cta"
                 target="_blank"
                 rel="noopener"
@@ -730,7 +730,7 @@
                 </div>
               </div>
               <a
-                href="https://www.instamojo.com/@ProSync/le7be2aeb01034f25a040112269ba4710/"
+                href="https://rzp.io/rzp/NMUfS4Eg"
                 class="hero-cta"
                 data-cta="audience"
                 target="_blank"
@@ -1062,7 +1062,7 @@
           ₹195 per seat
         </p>
         <a
-          href="https://www.instamojo.com/@ProSync/le7be2aeb01034f25a040112269ba4710/"
+          href="https://rzp.io/rzp/NMUfS4Eg"
           class="cta-big"
           target="_blank"
           rel="noopener"
@@ -1090,7 +1090,7 @@
             seller training, and business consulting services.
           </p>
           <a
-            href="https://www.instamojo.com/@ProSync/le7be2aeb01034f25a040112269ba4710/"
+            href="https://rzp.io/rzp/NMUfS4Eg"
             class="footer-cta"
             target="_blank"
             rel="noopener"
@@ -1187,7 +1187,7 @@
       </div>
     </footer>
 
-    <!-- DPDP notice & consent shown before the Instamojo registration form -->
+    <!-- DPDP notice & consent shown before the Razorpay registration form -->
     <dialog
       id="consent-dialog"
       class="consent-dialog"
@@ -1198,7 +1198,7 @@
         <p>
           ProSync Infotech Pvt. Ltd. will receive your
           <strong>name, email address, phone number and payment status</strong>
-          via our payment partner Instamojo. We use them only to register you
+          via our payment partner Razorpay. We use them only to register you
           for the webinar, send joining details, process payment and provide
           support.
         </p>
@@ -1267,7 +1267,7 @@
           <div class="cb-unit"><b id="cb-s">00</b><small>Secs</small></div>
         </div>
         <a
-          href="https://www.instamojo.com/@ProSync/le7be2aeb01034f25a040112269ba4710/"
+          href="https://rzp.io/rzp/NMUfS4Eg"
           class="cb-cta"
           target="_blank"
           rel="noopener"
@@ -1276,5 +1276,15 @@
       </div>
     </div>
     <script src="js/script.js" defer></script>
+    <!-- Remember the ad click so the thank-you page can report it after payment -->
+    <script>
+      (function () {
+        var p = new URLSearchParams(location.search), keep = {};
+        ["gclid", "gbraid", "wbraid", "fbclid", "utm_source", "utm_medium", "utm_campaign"].forEach(function (k) {
+          if (p.get(k)) keep[k] = p.get(k);
+        });
+        if (Object.keys(keep).length) localStorage.setItem("ad_visit", JSON.stringify(keep));
+      })();
+    </script>
   </body>
 </html>

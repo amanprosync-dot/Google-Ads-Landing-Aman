@@ -3,7 +3,7 @@
 // is sent: only event names and page-section labels.
 //
 // Funnel: cta_click -> consent_open -> consent_accept -> registration_redirect
-// Set the Google Ads conversion on your Instamojo thank-you page (actual
+// Set the Google Ads conversion on your Razorpay thank-you page (actual
 // payment) where possible; use registration_redirect only as a secondary goal.
 
 window.dataLayer = window.dataLayer || [];
@@ -65,7 +65,7 @@ window.trackEvent = function (name, params) {
   }
 
   document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="instamojo.com"]');
+    var a = e.target.closest && e.target.closest('a[href*="rzp.io"]');
     if (a) window.trackEvent("cta_click", { cta_location: where(a) });
     if (e.target.closest && e.target.closest("#faq-more-btn")) window.trackEvent("faq_load_more");
   });

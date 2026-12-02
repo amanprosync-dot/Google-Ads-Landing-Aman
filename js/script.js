@@ -71,7 +71,7 @@
   function renderEventSchema(d) {
     var day = d.toISOString().slice(0, 10);
     var registerUrl =
-      "https://www.instamojo.com/@ProSync/le7be2aeb01034f25a040112269ba4710/";
+      "https://rzp.io/rzp/NMUfS4Eg";
     var data = {
       "@context": "https://schema.org",
       "@type": "EducationEvent",
@@ -162,7 +162,7 @@
 })();
 
 // DPDP: show notice and take affirmative consent before sending visitors to
-// the Instamojo registration form. Without JS / <dialog>, links work as normal.
+// the Razorpay registration form. Without JS / <dialog>, links work as normal.
 (function () {
   var dialog = document.getElementById("consent-dialog");
   if (!dialog || typeof dialog.showModal !== "function") return;
@@ -173,7 +173,7 @@
   var target = null;
 
   document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="instamojo.com"]');
+    var a = e.target.closest && e.target.closest('a[href*="rzp.io"]');
     if (!a) return;
     e.preventDefault();
     target = a.href;

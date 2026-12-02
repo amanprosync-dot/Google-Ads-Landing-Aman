@@ -497,5 +497,20 @@
           "&details=" + encodeURIComponent("Live online webinar hosted by ProSync Infotech.");
       });
     </script>
+    <!-- Report the payment and its ad click to the CRM -->
+    <script>
+      (function () {
+        var id = new URLSearchParams(location.search).get("razorpay_payment_id");
+        if (!id || sessionStorage.getItem("ad_reported_" + id)) return;
+        var visit = JSON.parse(localStorage.getItem("ad_visit") || "{}");
+        fetch("https://crm.prosyncedu.com/api/payments/attribution", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.assign({ paymentId: id }, visit)),
+        }).then(function () {
+          sessionStorage.setItem("ad_reported_" + id, "1");
+        });
+      })();
+    </script>
   </body>
 </html>
