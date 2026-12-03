@@ -500,16 +500,27 @@
     <!-- Report the payment and its ad click to the CRM -->
     <script>
       (function () {
-        var id = new URLSearchParams(location.search).get("razorpay_payment_id");
-        if (!id || sessionStorage.getItem("ad_reported_" + id)) return;
-        var visit = JSON.parse(localStorage.getItem("ad_visit") || "{}");
+        if (sessionStorage.getItem("ad_reported")) return;
+        // What the landing page saved when the person clicked an ad
+        var visit = {};
+        try { visit = JSON.parse(localStorage.getItem("ad_visit") || "{}") || {}; } catch (e) {}
+        // What this page's own address says, e.g. ?utm_source=asm_app from the Razorpay redirect
+        var q = new URLSearchParams(location.search);
+        ["utm_source", "utm_medium", "utm_campaign", "gclid", "gbraid", "wbraid", "fbclid"].forEach(function (key) {
+          if (q.get(key) && !visit[key]) visit[key] = q.get(key);
+        });
+        // Fill these in if your page knows who paid (the CRM then matches exactly). Leave "" if not.
+        visit.email = "";
+        visit.phone = "";
+        // Nothing to report: no click id and no source
+        if (!visit.gclid && !visit.gbraid && !visit.wbraid && !visit.fbclid && !visit.utm_source) return;
+        sessionStorage.setItem("ad_reported", "1");
         fetch("https://crm.prosyncedu.com/api/payments/attribution", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(Object.assign({ paymentId: id }, visit)),
-        }).then(function () {
-          sessionStorage.setItem("ad_reported_" + id, "1");
-        });
+          body: JSON.stringify(visit),
+          keepalive: true,
+        }).catch(function () {});
       })();
     </script>
   </body>
