@@ -1306,12 +1306,15 @@
         var q = new URLSearchParams(location.search), v = {};
         try { v = JSON.parse(localStorage.getItem("ad_visit") || "{}") || {}; } catch (e) {}
         function pick(k) { return q.get(k) || v[k] || ""; }
-        var own = pick("utm_source"), medium = pick("utm_medium"), camp = pick("utm_campaign");
-        var googleAd = /^(google|adwords)$/i.test(own) && /cpc|ppc|paid/i.test(medium);
+        var own = pick("utm_source"), medium = pick("utm_medium"), camp = pick("utm_campaign"),
+            term = pick("utm_term"), content = pick("utm_content");
+        // Google Ads when the medium says so, or Google's own cpc tagging
+        var googleAd = /google|adwords/i.test(medium) || (/^(google|adwords)$/i.test(own) && /cpc|ppc|paid/i.test(medium));
+        var label = [medium, camp, term, content].filter(Boolean).join(" · ").slice(0, 120);
         var body = {
-          utm_source: googleAd ? own : "asm_app",
+          utm_source: googleAd ? "google_ads" : "asm_app",
           utm_medium: medium,
-          utm_campaign: (camp ? camp + " · " : "") + "asm_app",
+          utm_campaign: label,
           from: own,
           gclid: pick("gclid"), gbraid: pick("gbraid"), wbraid: pick("wbraid"), fbclid: pick("fbclid"),
           email: (email || "").trim(), phone: (phone || "").trim(),
