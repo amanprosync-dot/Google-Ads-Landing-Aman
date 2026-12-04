@@ -192,10 +192,47 @@
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (!box.checked || !target) return;
-    // Same-tab navigation avoids popup blocking on mobile browsers.
     dialog.close();
-    window.location.assign(target);
+    if (leadDialog) leadDialog.showModal();
+    else window.location.assign(target);
   });
+
+  // Registration details form: all fields required, then on to payment
+  var PAYMENT_PAGE = "https://pages.razorpay.com/pl_U75DSv9weqKpgv/view"; // same page as rzp.io/rzp/NMUfS4Eg
+  var leadDialog = document.getElementById("lead-dialog");
+  var leadForm = document.getElementById("lead-form");
+  if (leadForm) {
+    var phone = leadForm.elements.phone;
+    phone.addEventListener("input", function () {
+      // Keep 10 digits only; drop a +91 / 91 country code from pasted or autofilled numbers
+      var digits = phone.value.replace(/\D/g, "");
+      if (/^\s*\+91/.test(phone.value) || (digits.length === 12 && digits.indexOf("91") === 0))
+        digits = digits.slice(2);
+      phone.value = digits.slice(0, 10);
+    });
+    document.getElementById("lead-cancel").addEventListener("click", function () {
+      leadDialog.close();
+    });
+    leadForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var lead = {
+        name: leadForm.elements.name.value.trim(),
+        email: leadForm.elements.email.value.trim(),
+        phone: phone.value,
+      };
+      var visit = {};
+      try {
+        // Kept so the thank-you page can send email and phone with the UTM details
+        localStorage.setItem("ad_lead", JSON.stringify(lead));
+        visit = JSON.parse(localStorage.getItem("ad_visit") || "{}") || {};
+      } catch (err) {}
+      // Pre-fills the payment page and carries the UTM values in its address
+      var params = new URLSearchParams(visit);
+      for (var key in lead) params.set(key, lead[key]);
+      // Same-tab navigation avoids popup blocking on mobile browsers.
+      window.location.assign(PAYMENT_PAGE + "?" + params.toString());
+    });
+  }
   dialog.addEventListener("click", function (e) {
     if (e.target === dialog) dialog.close(); // click on backdrop
   });

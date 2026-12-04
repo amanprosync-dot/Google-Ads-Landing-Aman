@@ -2,7 +2,7 @@
 // Events go to window.dataLayer (Google Tag Manager or gtag). No personal data
 // is sent: only event names and page-section labels.
 //
-// Funnel: cta_click -> consent_open -> consent_accept -> registration_redirect
+// Funnel: cta_click -> consent_open -> consent_accept -> lead_submit -> registration_redirect
 // Set the Google Ads conversion on your Razorpay thank-you page (actual
 // payment) where possible; use registration_redirect only as a secondary goal.
 
@@ -81,8 +81,11 @@ window.trackEvent = function (name, params) {
   if (box) box.addEventListener("change", function () {
     if (box.checked) window.trackEvent("consent_accept");
   });
-  if (form) form.addEventListener("submit", function () {
-    if (box && box.checked) window.trackEvent("registration_redirect");
+  // Fires only once the required fields pass validation. No personal data sent.
+  var lead = document.getElementById("lead-form");
+  if (lead) lead.addEventListener("submit", function () {
+    window.trackEvent("lead_submit");
+    window.trackEvent("registration_redirect");
   });
 
   var seen = {};

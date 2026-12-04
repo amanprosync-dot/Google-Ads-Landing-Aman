@@ -509,9 +509,11 @@
         ["utm_source", "utm_medium", "utm_campaign", "gclid", "gbraid", "wbraid", "fbclid"].forEach(function (key) {
           if (q.get(key) && !visit[key]) visit[key] = q.get(key);
         });
-        // Fill these in if your page knows who paid (the CRM then matches exactly). Leave "" if not.
-        visit.email = "";
-        visit.phone = "";
+        // Who paid, as typed into the registration form (helps the CRM match exactly)
+        var lead = {};
+        try { lead = JSON.parse(localStorage.getItem("ad_lead") || "{}") || {}; } catch (e) {}
+        visit.email = lead.email || "";
+        visit.phone = lead.phone || "";
         // Nothing to report: no click id and no source
         if (!visit.gclid && !visit.gbraid && !visit.wbraid && !visit.fbclid && !visit.utm_source) return;
         sessionStorage.setItem("ad_reported", "1");
