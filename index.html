@@ -1299,15 +1299,29 @@
       </div>
     </div>
     <script src="js/script.js" defer></script>
-    <!-- Remember the ad click so the thank-you page can report it after payment -->
+    <script src="js/ad-visit.js"></script>
+    <!-- Called by the registration form (js/script.js) before payment -->
     <script>
-      (function () {
-        var p = new URLSearchParams(location.search), keep = {};
-        ["gclid", "gbraid", "wbraid", "fbclid", "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"].forEach(function (k) {
-          if (p.get(k)) keep[k] = p.get(k);
-        });
-        if (Object.keys(keep).length) localStorage.setItem("ad_visit", JSON.stringify(keep));
-      })();
+      function reportAsmForm(name, email, phone) {
+        var q = new URLSearchParams(location.search), v = {};
+        try { v = JSON.parse(localStorage.getItem("ad_visit") || "{}") || {}; } catch (e) {}
+        function pick(k) { return q.get(k) || v[k] || ""; }
+        var own = pick("utm_source"), medium = pick("utm_medium"), camp = pick("utm_campaign");
+        var googleAd = /^(google|adwords)$/i.test(own) && /cpc|ppc|paid/i.test(medium);
+        var body = {
+          utm_source: googleAd ? own : "asm_app",
+          utm_medium: medium,
+          utm_campaign: (camp ? camp + " · " : "") + "asm_app",
+          from: own,
+          gclid: pick("gclid"), gbraid: pick("gbraid"), wbraid: pick("wbraid"), fbclid: pick("fbclid"),
+          email: (email || "").trim(), phone: (phone || "").trim(),
+        };
+        if (!body.email && !body.phone) return;
+        fetch("https://crm.prosyncedu.com/api/payments/attribution", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body), keepalive: true,
+        }).catch(function () {});
+      }
     </script>
   </body>
 </html>

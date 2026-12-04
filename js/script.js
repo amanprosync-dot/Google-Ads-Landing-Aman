@@ -222,10 +222,11 @@
       };
       var visit = {};
       try {
-        // Kept so the thank-you page can send email and phone with the UTM details
-        localStorage.setItem("ad_lead", JSON.stringify(lead));
         visit = JSON.parse(localStorage.getItem("ad_visit") || "{}") || {};
       } catch (err) {}
+      // Tell the CRM who this is and where they came from, before payment
+      if (typeof window.reportAsmForm === "function")
+        window.reportAsmForm(lead.name, lead.email, lead.phone);
       // Pre-fills the payment page and carries the UTM values in its address
       var params = new URLSearchParams(visit);
       for (var key in lead) params.set(key, lead[key]);

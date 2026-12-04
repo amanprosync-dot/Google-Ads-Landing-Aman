@@ -497,33 +497,6 @@
           "&details=" + encodeURIComponent("Live online webinar hosted by ProSync Infotech.");
       });
     </script>
-    <!-- Report the payment and its ad click to the CRM -->
-    <script>
-      (function () {
-        if (sessionStorage.getItem("ad_reported")) return;
-        // What the landing page saved when the person clicked an ad
-        var visit = {};
-        try { visit = JSON.parse(localStorage.getItem("ad_visit") || "{}") || {}; } catch (e) {}
-        // What this page's own address says, e.g. ?utm_source=asm_app from the Razorpay redirect
-        var q = new URLSearchParams(location.search);
-        ["utm_source", "utm_medium", "utm_campaign", "gclid", "gbraid", "wbraid", "fbclid"].forEach(function (key) {
-          if (q.get(key) && !visit[key]) visit[key] = q.get(key);
-        });
-        // Who paid, as typed into the registration form (helps the CRM match exactly)
-        var lead = {};
-        try { lead = JSON.parse(localStorage.getItem("ad_lead") || "{}") || {}; } catch (e) {}
-        visit.email = lead.email || "";
-        visit.phone = lead.phone || "";
-        // Nothing to report: no click id and no source
-        if (!visit.gclid && !visit.gbraid && !visit.wbraid && !visit.fbclid && !visit.utm_source) return;
-        sessionStorage.setItem("ad_reported", "1");
-        fetch("https://crm.prosyncedu.com/api/payments/attribution", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(visit),
-          keepalive: true,
-        }).catch(function () {});
-      })();
-    </script>
+    <script src="js/ad-visit.js"></script>
   </body>
 </html>
