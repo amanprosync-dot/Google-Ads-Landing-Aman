@@ -340,7 +340,7 @@
             loading="lazy"
           />
           <div class="wk-body">
-            <h3>Practical Amazon Selling, Explained Live</h3>
+            <h3>Amazon Selling Machine, Explained Live</h3>
             <p>
               Explore reselling, product research, private label fundamentals
               and Amazon FBA through a structured three-hour online workshop.
@@ -1299,7 +1299,7 @@
       </div>
     </div>
     <script src="js/script.js" defer></script>
-    <script src="js/ad-visit.js"></script>
+    <script src="js/ad-visit.js?v=2"></script>
     <!-- Called by the registration form (js/script.js) before payment -->
     <script>
       function reportAsmForm(name, email, phone) {
@@ -1308,22 +1308,18 @@
         function pick(k) { return q.get(k) || v[k] || ""; }
         var own = pick("utm_source"), medium = pick("utm_medium"), camp = pick("utm_campaign"),
             term = pick("utm_term"), content = pick("utm_content");
-        // Google Ads when the medium says so, or Google's own cpc tagging
         var googleAd = /google|adwords/i.test(medium) || (/^(google|adwords)$/i.test(own) && /cpc|ppc|paid/i.test(medium));
-        var label = [medium, camp, term, content].filter(Boolean).join(" · ").slice(0, 120);
         var body = {
           utm_source: googleAd ? "google_ads" : "asm_app",
           utm_medium: medium,
-          utm_campaign: label,
+          utm_campaign: [medium, camp, term, content].filter(Boolean).join(" · ").slice(0, 120),
           from: own,
           gclid: pick("gclid"), gbraid: pick("gbraid"), wbraid: pick("wbraid"), fbclid: pick("fbclid"),
           email: (email || "").trim(), phone: (phone || "").trim(),
+          submittedAt: Date.now(),
         };
         if (!body.email && !body.phone) return;
-        fetch("https://crm.prosyncedu.com/api/payments/attribution", {
-          method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body), keepalive: true,
-        }).catch(function () {});
+        if (window.crmReport) window.crmReport(body);
       }
     </script>
   </body>
