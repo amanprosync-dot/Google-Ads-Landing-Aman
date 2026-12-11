@@ -77,7 +77,7 @@
       "@type": "EducationEvent",
       name: "Amazon FBA Live Webinar with Amar Bedi",
       description:
-        "A 3-hour live workshop on selling established brands via Amazon FBA and launching a private label, followed by an open Q&A.",
+        "A 3-hour live webinar on selling established brands via Amazon FBA and launching a private label, followed by an open Q&A.",
       startDate: day + "T11:00:00+05:30",
       endDate: day + "T14:00:00+05:30",
       eventStatus: "https://schema.org/EventScheduled",
