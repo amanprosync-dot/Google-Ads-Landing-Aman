@@ -59,6 +59,17 @@ function doPost(e) {
   }
 }
 
+/**
+ * Run this manually from the Apps Script editor (select it, click Run) to delete all lead rows
+ * and keep the header. It is not reachable from the web URL, only doPost is.
+ */
+function clearAllLeads() {
+  var sheet = getSheet();
+  var last = sheet.getLastRow();
+  if (last > 1) sheet.deleteRows(2, last - 1);
+  Logger.log("Cleared " + Math.max(0, last - 1) + " rows from " + sheet.getName());
+}
+
 function getSheet() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var sheet = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
