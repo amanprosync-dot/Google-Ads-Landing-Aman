@@ -1341,7 +1341,8 @@
           gclid: pick("gclid"), gbraid: pick("gbraid"), wbraid: pick("wbraid"), fbclid: pick("fbclid"),
           name: (name || "").trim(),
           email: (email || "").trim(), phone: (phone || "").trim(),
-          submittedAt: Date.now(),
+          page: "webinar registration", // shown as: Reported by asm.prosyncedu.com (webinar registration)
+          submittedAt: Date.now(),      // when the visitor pressed Register
         };
         if (!body.email && !body.phone) return;
         if (window.crmReport) window.crmReport(body);
