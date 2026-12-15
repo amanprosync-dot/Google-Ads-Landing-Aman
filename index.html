@@ -1339,11 +1339,38 @@
           utm_campaign: [medium, camp, term, content].filter(Boolean).join(" · ").slice(0, 120),
           from: own,
           gclid: pick("gclid"), gbraid: pick("gbraid"), wbraid: pick("wbraid"), fbclid: pick("fbclid"),
+          name: (name || "").trim(),
           email: (email || "").trim(), phone: (phone || "").trim(),
           submittedAt: Date.now(),
         };
         if (!body.email && !body.phone) return;
         if (window.crmReport) window.crmReport(body);
+        // Sheet gets the raw, un-merged UTM values plus context
+        sendToSheet(Object.assign({}, body, {
+          sheet_utm_source: own, sheet_utm_medium: medium, sheet_utm_campaign: camp,
+          sheet_utm_term: term, sheet_utm_content: content,
+          referrer: document.referrer || "",
+          landing_url: location.href,
+          language: navigator.language || "",
+          screen: (screen.width || 0) + "x" + (screen.height || 0),
+          user_agent: navigator.userAgent || "",
+        }));
+      }
+
+      // Google Sheet backup: paste your Apps Script web app URL here (see google-sheet/README.md)
+      var SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbxaJf6-kpm4JLjOhT9Di6RirbHXZfRhwjES086tTUTr1SujQefU3xB8P8vYeExgGsq4/exec";
+      function sendToSheet(body) {
+        if (!SHEET_WEBHOOK_URL) return;
+        try {
+          // text/plain + no-cors avoids a CORS preflight, which Apps Script doesn't answer
+          fetch(SHEET_WEBHOOK_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(Object.assign({ page: location.pathname }, body)),
+            keepalive: true,
+          }).catch(function () {});
+        } catch (e) {}
       }
     </script>
   </body>
